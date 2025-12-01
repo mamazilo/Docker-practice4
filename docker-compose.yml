@@ -75,6 +75,19 @@ services:
     networks:
       - back-tier
 
+  nginx:
+    image: nginx:latest
+    container_name: voting-nginx
+    ports:
+      - "80:80"
+    volumes:
+      - ./nginx/default.conf:/etc/nginx/conf.d/default.conf
+    depends_on:
+      - vote
+    networks:
+      - front-tier
+
+
   # this service runs once to seed the database with votes
   # it won't run unless you specify the "seed" profile
   # docker compose --profile seed up -d
